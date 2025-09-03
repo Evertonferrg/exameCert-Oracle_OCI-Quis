@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz Interativo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body
+    class="bg-gradient-to-b from-gray-200 to-white flex items-center justify-center min-h-screen p-4"
+  >
+    <div class="main-layout-container">
+      <img
+        src="./img/certificacao-transparente.png"
+        alt="Oracle Certified Professional"
+        class="certification-image"
+      />
+
+      <div
+        class="bg-white shadow-2xl rounded-2xl p-8 w-full max-w-6xl text-center relative z-20 my-4 quiz-card"
+      >
+        <h1 class="text-2xl font-bold mb-6">Quiz Interativo</h1>
+
+        <div id="start-screen">
+          <p class="mb-4 text-gray-700">
+            Escolha o modo de exibição das perguntas:
+          </p>
+          <div class="mb-4">
+            <label
+              for="num-questions"
+              class="block text-gray-700 text-sm font-bold mb-2"
+              >Quantas perguntas?</label
+            >
+            <input
+              type="number"
+              id="num-questions"
+              value="10"
+              min="1"
+              class="shadow appearance-none border rounded py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline max-w-xs mx-auto"
+            />
+          </div>
+          <div class="flex space-x-4 justify-center">
+            <button
+              id="start-ordered"
+              class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-full"
+            >
+              Perguntas em Ordem
+            </button>
+            <button
+              id="start-random"
+              class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-full"
+            >
+              Perguntas Aleatórias
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+          <div id="question-counter" class="text-gray-600 mb-2"></div>
+          <div id="question-text" class="text-lg font-semibold mb-4"></div>
+          <div id="answer-buttons" class="space-y-2"></div>
+
+          <div class="flex space-x-4 mt-6 justify-center">
+            <button
+              id="next-button"
+              class="hidden bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-full"
+            >
+              Próxima
+            </button>
+            <button
+              id="end-quiz-button"
+              class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-full"
+            >
+              Encerrar Quiz
+            </button>
+          </div>
+        </div>
+
+        <div id="result-screen" class="hidden">
+          <h2 class="text-xl font-bold mb-4">Resultado</h2>
+          <p id="score-text" class="mb-4"></p>
+
+          <div class="flex space-x-4 justify-center">
+            <button
+              id="restart-button"
+              class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-full"
+            >
+              Reiniciar Quiz
+            </button>
+            <button
+              id="review-wrong-button"
+              class="hidden bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded-full"
+            >
+              Revisar Erradas
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

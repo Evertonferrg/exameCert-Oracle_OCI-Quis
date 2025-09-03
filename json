@@ -1,0 +1,952 @@
+[
+  {
+    "question": "Qual capacidade pode ser usada para proteger contra falhas dentro de um domínio de disponibilidade da OCI?",
+    "options": [
+      "Domínio de falha",
+      "Balanceador de carga",
+      "Regiões",
+      "Compartimentos"
+    ],
+    "correct_answer": "Domínio de falha",
+    "explanation": "O domínio de falha está dentro de um domínio de disponibilidade, que por sua vez está dentro de uma região. Ele fornece a capacidade de proteger aplicações e instâncias contra falhas de hardware [1]. Domínios de falha fornecem uma capacidade para proteger suas aplicações e instâncias de falhas de hardware inesperadas ou interrupções de rede dentro de um domínio de disponibilidade [2]. Eles fornecem anti-afinidade. Cada domínio de falha opera em seu próprio conjunto de hardware físico, portanto, uma falha que afeta um domínio de falha não afeta instâncias em outros domínios de falha [2].",
+    "source_citation": [1-3]
+  },
+  {
+    "question": "Qual afirmação sobre a OCI NÃO é verdadeira?",
+    "options": [
+      "Um domínio de disponibilidade é um ou mais data centers localizados dentro de uma região.",
+      "Um único domínio de falha pode ser associado a múltiplos domínios de disponibilidade dentro de uma região.",
+      "Uma região da OCI é uma área geográfica localizada.",
+      "Domínios de disponibilidade não compartilham infraestrutura, como energia, refrigeração ou rede, dentro de uma região."
+    ],
+    "correct_answer": "Um único domínio de falha pode ser associado a múltiplos domínios de disponibilidade dentro de uma região.",
+    "explanation": "Um domínio de falha é uma subdivisão de um domínio de disponibilidade. Cada domínio de disponibilidade contém três domínios de falha. Domínios de falha permitem que você distribua suas instâncias para que elas não estejam no mesmo hardware físico dentro de um único domínio de disponibilidade. Um domínio de falha não pode ser associado a múltiplos domínios de disponibilidade [4].",
+    "source_citation": [4, 5]
+  },
+  {
+    "question": "Qual serviço da Oracle Cloud Infrastructure NÃO é destinado a uma solução multicloud?",
+    "options": [
+      "Oracle Interconnect for Azure",
+      "Oracle Database Service for Azure",
+      "Oracle Roving Edge Infrastructure",
+      "Oracle MySQL Heatwave on AWS"
+    ],
+    "correct_answer": "Oracle Roving Edge Infrastructure",
+    "explanation": "A Oracle Roving Edge Infrastructure é um serviço que fornece um dispositivo portátil e resistente executando um subconjunto de serviços da OCI, projetado para implantação em campo fora de um data center tradicional. Não é um serviço especificamente projetado para implantação multicloud. Por outro lado, serviços como o Oracle Database Service for Azure e o Oracle Interconnect for Azure são projetados para permitir que a Oracle Cloud Infrastructure interopere com o Azure, indicando uma abordagem multicloud. O Oracle MySQL HeatWave é um serviço de análise para o serviço de banco de dados MySQL que é executado na AWS, mas o gerenciamento de contas, faturamento e medição são feitos através da OCI [6].",
+    "source_citation": [4, 6, 7]
+  },
+  {
+    "question": "Você assinou uma região da OCI que tem um domínio de disponibilidade. Você deseja implantar uma aplicação altamente disponível com dois servidores e um banco de dados de 2 nós. Como você posicionaria os componentes para manter a alta disponibilidade da aplicação?",
+    "options": [
+      "Colocar um servidor e um nó do banco de dados em um domínio de falha, e o segundo servidor e nó do banco de dados em outro domínio de falha.",
+      "A alta disponibilidade não é possível, pois há apenas um domínio de disponibilidade na região.",
+      "Colocar os servidores em um domínio de falha e os nós do banco de dados em outro domínio de falha.",
+      "Colocar todos os componentes no mesmo domínio de falha."
+    ],
+    "correct_answer": "Colocar um servidor e um nó do banco de dados em um domínio de falha, e o segundo servidor e nó do banco de dados em outro domínio de falha.",
+    "explanation": "Neste cenário, distribuir os servidores e nós de banco de dados em diferentes domínios de falha dentro do mesmo domínio de disponibilidade proporcionaria proteção contra a falha de um único domínio de falha. Se um domínio de falha sofrer uma falha, o outro permaneceria sem alteração, garantindo a alta disponibilidade da aplicação [8].",
+    "source_citation": [7, 8]
+  },
+  {
+    "question": "Qual afirmação sobre regiões e domínios de disponibilidade é verdadeira?",
+    "options": [],
+    "correct_answer": "Uma região da OCI é composta por um ou mais domínios de disponibilidade isolados e interconectados.",
+    "explanation": "Cada domínio de disponibilidade é uma localização física separada dentro de uma região. O número de domínios de disponibilidade por região pode variar; algumas regiões da OCI têm três domínios de disponibilidade, enquanto outras têm um único domínio de disponibilidade [9].",
+    "source_citation": [9]
+  },
+  {
+    "question": "Qual componente de Gerenciamento de Identidade e Acesso ajuda a organizar vários usuários em uma equipe?",
+    "options": [
+      "Políticas",
+      "Compartimentos",
+      "Grupos Dinâmicos",
+      "Grupos"
+    ],
+    "correct_answer": "Grupos",
+    "explanation": "Grupos no OCI Identity and Access Management (IAM) são usados para organizar vários usuários em uma equipe, facilitando a gestão de permissões e acessos [10].",
+    "source_citation": [10]
+  },
+  {
+    "question": "Qual afirmação sobre o OCI Identity and Access Management é verdadeira?",
+    "options": [
+      "Ele permite autorização apenas para usuários locais.",
+      "Ele permite autenticação apenas para dispositivos.",
+      "Ele permite controlar o acesso para um grupo de usuários.",
+      "Ele é usado para proteger informações em dispositivos."
+    ],
+    "correct_answer": "Ele permite controlar o acesso para um grupo de usuários.",
+    "explanation": "O OCI Identity and Access Management (IAM) permite controlar o acesso para um grupo de usuários, facilitando a gestão de permissões e acessos aos recursos na nuvem [11].",
+    "source_citation": [10, 11]
+  },
+  {
+    "question": "Qual afirmação sobre os compartimentos do OCI NÃO é verdadeira?",
+    "options": [
+      "É uma prática recomendada criar todos os seus recursos no compartimento raiz.",
+      "Um compartimento é uma coleção lógica de recursos relacionados.",
+      "Os compartimentos podem ser aninhados.",
+      "Os compartimentos ajudam a isolar e controlar o acesso aos recursos."
+    ],
+    "correct_answer": "É uma prática recomendada criar todos os seus recursos no compartimento raiz.",
+    "explanation": "Não é uma prática recomendada criar todos os recursos no compartimento raiz. Compartimentos são usados para organizar e isolar recursos, proporcionando um nível mais refinado de controle de acesso [12].",
+    "source_citation": [11, 12]
+  },
+  {
+    "question": "Qual NÃO é um componente do OCI Identity and Access Management?",
+    "options": [
+      "Grupo de Segurança de Rede",
+      "Políticas",
+      "Principais",
+      "Federação"
+    ],
+    "correct_answer": "Grupo de Segurança de Rede",
+    "explanation": "O Grupo de Segurança de Rede é um componente do OCI Networking, não do IAM. O IAM no OCI consiste em Principais, Políticas, Federação e alguns outros componentes [13].",
+    "source_citation": [12, 13]
+  },
+  {
+    "question": "Como um recurso no OCI é identificado?",
+    "options": [
+      "Com ID da Tenancy",
+      "Com Nome do Compartimento",
+      "Com OCID",
+      "Com Nome de Usuário"
+    ],
+    "correct_answer": "Com OCID",
+    "explanation": "Cada recurso no OCI é identificado por um Oracle Cloud Identifier (OCID) único, que é usado para identificar o recurso [13].",
+    "source_citation": [13]
+  },
+  {
+    "question": "Qual é o principal propósito do Oracle Cloud Infrastructure Functions?",
+    "options": [],
+    "correct_answer": "Executar código em resposta a eventos ou solicitações HTTP.",
+    "explanation": "O principal propósito do OCI Functions é executar código em resposta a eventos ou solicitações HTTP, fornecendo uma plataforma de computação sem servidor que permite aos desenvolvedores construir, implantar e executar aplicativos sem a necessidade de gerenciar a infraestrutura subjacente [14].",
+    "source_citation": [14]
+  },
+  {
+    "question": "Quais dois parâmetros podem ser personalizados ao criar uma instância de computação de forma flexível?",
+    "options": [
+      "Número de NICs físicos.",
+      "Quantidade de memória.",
+      "Número de NICs virtuais.",
+      "Número de OCPUs."
+    ],
+    "correct_answer": [
+      "Quantidade de memória.",
+      "Número de OCPUs."
+    ],
+    "explanation": "Ao criar uma instância de computação de forma flexível no OCI, os usuários podem personalizar o número de Oracle Cloud Processor Units (OCPUs) e a quantidade de memória alocada para a instância. O número de NICs virtuais e físicos não são parâmetros personalizáveis para instâncias de forma flexível [15].",
+    "source_citation": [14, 15]
+  },
+  {
+    "question": "Qual tipo de armazenamento está associado às instâncias no serviço OCI Compute?",
+    "options": [
+      "Armazenamento de Arquivos.",
+      "Armazenamento de Objetos.",
+      "Armazenamento de Arquivo.",
+      "Armazenamento em Bloco."
+    ],
+    "correct_answer": "Armazenamento em Bloco.",
+    "explanation": "O armazenamento em bloco é o tipo de armazenamento associado às instâncias no serviço OCI Compute. Ele fornece volumes de armazenamento de alta performance e baixa latência que podem ser anexados às instâncias para armazenar dados e aplicativos [16].",
+    "source_citation": [16]
+  },
+  {
+    "question": "Qual tipo de processador NÃO está disponível para o serviço OCI Compute?",
+    "options": [
+      "Snapdragon",
+      "Ampere",
+      "Intel",
+      "AMD"
+    ],
+    "correct_answer": "Snapdragon",
+    "explanation": "O serviço OCI Compute oferece instâncias com vários tipos de processadores, incluindo AMD, Intel e Ampere. No entanto, o Snapdragon, que é um tipo de processador comumente usado em dispositivos móveis, não está disponível para o OCI Compute [17].",
+    "source_citation": [17]
+  },
+  {
+    "question": "Você criou um bucket de Armazenamento de Objetos no nível Archive. Qual afirmação NÃO é válida para o nível de Armazenamento Archive?",
+    "options": [
+      "A duração mínima para armazenar objetos é de 90 dias.",
+      "O bucket de armazenamento Archive pode ser atualizado para o armazenamento Standard.",
+      "O tempo padrão disponível para baixar um objeto após a restauração é de 24 horas.",
+      "A partir do momento em que uma solicitação de restauração é feita, leva no máximo uma hora para ler os dados."
+    ],
+    "correct_answer": "O bucket de armazenamento Archive pode ser atualizado para o armazenamento Standard.",
+    "explanation": "Um bucket de Armazenamento Archive não pode ser atualizado para o nível Standard. Além disso, a duração mínima para armazenar objetos no nível Archive é de 90 dias, e os objetos não podem ser acessados diretamente; eles precisam ser restaurados para o nível Standard antes de serem lidos [18].",
+    "source_citation": [17, 18]
+  },
+  {
+    "question": "Qual recurso do serviço Oracle Cloud Infrastructure Block Volume garante a durabilidade dos dados e proteção contra falhas de hardware?",
+    "options": [
+      "Replicação",
+      "Compressão",
+      "Deduplicação",
+      "Criptografia"
+    ],
+    "correct_answer": "Replicação",
+    "explanation": "O serviço OCI Block Volume usa replicação para garantir a durabilidade dos dados e proteção contra falhas de hardware. Os dados são automaticamente replicados em vários dispositivos de armazenamento dentro do mesmo domínio de disponibilidade [19].",
+    "source_citation": [19]
+  },
+  {
+    "question": "Você tem uma carga de trabalho de banco de dados de extremo alto desempenho que requer pelo menos 90 IOPS/GB e 90.000 IOPS por volume. Qual nível de desempenho do OCI Block Volume pode ser usado para atender a esse requisito?",
+    "options": [
+      "Ultra alto desempenho.",
+      "Equilibrado.",
+      "Custo mais baixo.",
+      "Maior desempenho."
+    ],
+    "correct_answer": "Ultra alto desempenho.",
+    "explanation": "O nível Ultra High Performance no serviço OCI Block Volume pode fornecer até 225 IOPS/GB, com um máximo de 300.000 IOPS por volume, sendo recomendado para cargas de trabalho com os maiores requisitos de I/O [20].",
+    "source_citation": [20]
+  },
+  {
+    "question": "No Oracle Cloud Infrastructure Object Storage Service, qual é o principal propósito de uma URL de solicitação pré-autenticada?",
+    "options": [
+      "Rastrear e monitorar o acesso e uso de objetos.",
+      "Permitir acesso público de leitura a um objeto específico.",
+      "Fornecer acesso temporário e seguro a um objeto específico.",
+      "Permitir a transição automática de objetos entre níveis de armazenamento."
+    ],
+    "correct_answer": "Fornecer acesso temporário e seguro a um objeto específico.",
+    "explanation": "Uma URL de solicitação pré-autenticada no OCI Object Storage permite gerar um URL único com um tempo de expiração pré-definido, fornecendo acesso temporário e seguro a um objeto específico sem necessidade de autenticação adicional [21].",
+    "source_citation": [21]
+  },
+  {
+    "question": "Você deseja armazenar o backup de um banco de dados em armazenamento em nuvem por um período prolongado com o menor custo de armazenamento. Qual nível de armazenamento de objetos você usaria para armazenar esses arquivos de backup?",
+    "options": [
+      "Standard",
+      "Acesso infrequente",
+      "Premium",
+      "Archive"
+    ],
+    "correct_answer": "Archive",
+    "explanation": "O nível Archive é projetado para armazenar dados raramente acessados e que requerem longos períodos de retenção, sendo ideal para backups de banco de dados que precisam ser armazenados por um longo tempo a um custo reduzido [22].",
+    "source_citation": [22]
+  },
+  {
+    "question": "No contexto do Oracle Autonomous Database, o que o recurso de autorreparação garante?",
+    "options": [
+      "Aplicação automática de patches de segurança.",
+      "Ajuste automático do banco de dados.",
+      "Recuperação automática do banco de dados em caso de falhas.",
+      "Escalonamento automático de recursos com base na carga de trabalho."
+    ],
+    "correct_answer": "Recuperação automática do banco de dados em caso de falhas.",
+    "explanation": "O recurso de autorreparação do Oracle Autonomous Database garante a recuperação automática do banco de dados em caso de falhas. Ele detecta e corrige problemas na infraestrutura do banco de dados, incluindo hardware, software e erros humanos, ajudando a manter alta disponibilidade e proteger contra perda de dados [23].",
+    "source_citation": [23]
+  },
+  {
+    "question": "Qual recurso do Oracle Autonomous Database permite otimizações automáticas do banco de dados sem intervenção manual?",
+    "options": [
+      "Autoreparação",
+      "Autocondução",
+      "Autosegurança",
+      "Escalonamento automático"
+    ],
+    "correct_answer": "Autocondução",
+    "explanation": "O recurso de autocondução do Oracle Autonomous Database permite otimizações automáticas do banco de dados sem intervenção manual. Ele usa aprendizado de máquina e automação para realizar tarefas como provisionamento, aplicação de patches, ajustes e backup, reduzindo a necessidade de administração e manutenção manual do banco de dados [24].",
+    "source_citation": [24]
+  },
+  {
+    "question": "Qual NÃO é um tipo de carga de trabalho suportado pelo Oracle Autonomous Database?",
+    "options": [
+      "MySQL",
+      "Processamento de Transações",
+      "JSON",
+      "Data Warehouse"
+    ],
+    "correct_answer": "MySQL",
+    "explanation": "O Oracle Autonomous Database suporta vários tipos de carga de trabalho, como Autonomous Data Warehouse (ADW) para análise de alto desempenho, Autonomous Transaction Processing (ATP) para cargas de trabalho transacionais de alto desempenho, APEX para desenvolvimento de aplicativos de baixo código e JSON para armazenamento e consulta de documentos JSON. No entanto, MySQL é um tipo diferente de sistema de banco de dados e não é um tipo de carga de trabalho suportado dentro do Oracle Autonomous Database [25].",
+    "source_citation": [25]
+  },
+  {
+    "question": "Como o MySQL HeatWave permite o desempenho acelerado de consultas?",
+    "options": [
+      "Particionando os dados em subconjuntos menores.",
+      "Replicando dados em vários bancos de dados.",
+      "Usando armazenamento de dados em memória.",
+      "Comprimindo os dados para recuperação mais rápida."
+    ],
+    "correct_answer": "Usando armazenamento de dados em memória.",
+    "explanation": "O MySQL HeatWave usa um mecanismo de armazenamento de dados em memória para fornecer execução de consultas de alto desempenho. Ele armazena os dados em formato columnar na memória, o que permite acesso e processamento mais rápidos dos dados durante a execução de consultas, especialmente para cargas de trabalho OLAP [26].",
+    "source_citation": [26]
+  },
+  {
+    "question": "Qual tipo de processamento o MySQL HeatWave permite que o MySQL lide com eficiência?",
+    "options": [
+      "Processamento de data warehouse.",
+      "Processamento de Transações Online (OLTP).",
+      "Processamento de data lake.",
+      "Processamento Analítico Online (OLAP)."
+    ],
+    "correct_answer": "Processamento Analítico Online (OLAP).",
+    "explanation": "O MySQL HeatWave é um acelerador de consultas integrado para o serviço de banco de dados MySQL na Oracle Cloud Infrastructure. Ele aumenta significativamente o desempenho do MySQL, permitindo que ele execute consultas OLAP (Processamento Analítico Online) de forma eficiente, que são consultas complexas que analisam grandes volumes de dados para obter insights de negócios [27].",
+    "source_citation": [27]
+  },
+  {
+    "question": "Qual é a principal vantagem de usar as Zonas de Segurança QCI ao implantar recursos em seu ambiente de nuvem?",
+    "options": [
+      "Balanceamento de carga em várias instâncias.",
+      "Dimensionamento automático de recursos.",
+      "Garantir a adesão às melhores práticas e políticas de segurança.",
+      "Simplificar a implantação de aplicativos."
+    ],
+    "correct_answer": "Garantir a adesão às melhores práticas e políticas de segurança.",
+    "explanation": "As Zonas de Segurança ajudam a manter uma postura de segurança forte, aplicando automaticamente políticas de segurança predefinidas em compartimentos designados, evitando a criação de recursos não conformes [28].",
+    "source_citation": [28]
+  },
+  {
+    "question": "Qual opção NÃO é um componente do Oracle Cloud Guard?",
+    "options": [
+      "Respondedores",
+      "Problemas",
+      "Detectores",
+      "Alvos"
+    ],
+    "correct_answer": "Alvos",
+    "explanation": "O Oracle Cloud Guard é composto por detectores, problemas e respondedores. Alvos não são um componente do Oracle Cloud Guard [29].",
+    "source_citation": [29]
+  },
+  {
+    "question": "Qual dos seguintes NÃO é um componente do serviço Oracle Cloud Infrastructure Vault?",
+    "options": [
+      "Backup de banco de dados",
+      "Cofre",
+      "Chave mestra de criptografia",
+      "Segredo"
+    ],
+    "correct_answer": "Backup de banco de dados",
+    "explanation": "O OCI Vault inclui cofres, segredos e chaves mestras de criptografia. O backup de banco de dados está associado ao serviço de banco de dados da OCI, não ao Vault [29].",
+    "source_citation": [29]
+  },
+  {
+    "question": "No modelo de responsabilidade compartilhada de segurança da OCI, quem é responsável por proteger a infraestrutura de nuvem subjacente?",
+    "options": [
+      "Agências governamentais",
+      "O cliente",
+      "Oracle",
+      "Fornecedores terceirizados"
+    ],
+    "correct_answer": "Oracle",
+    "explanation": "No modelo de responsabilidade compartilhada, a Oracle é responsável por proteger a infraestrutura física, como data centers e hardware, enquanto os clientes são responsáveis por proteger seus dados e aplicativos [30].",
+    "source_citation": [30]
+  },
+  {
+    "question": "Qual é o principal propósito do serviço Oracle Cloud Infrastructure Vault?",
+    "options": [
+      "Armazenar e gerenciar chaves de criptografia e segredos.",
+      "Aplicar as melhores práticas de segurança em compartimentos designados.",
+      "Detectar, avaliar e remediar riscos de segurança em sua infraestrutura de nuvem.",
+      "Fornecer recomendações e insights de segurança para sua infraestrutura de nuvem."
+    ],
+    "correct_answer": "Armazenar e gerenciar chaves de criptografia e segredos.",
+    "explanation": "O vault é uma central de chaves de criptografia e credenciais secretas, como senhas e tokens [31].",
+    "source_citation": [30-32]
+  },
+  {
+    "question": "Na Oracle Cloud Infrastructure, qual é a principal diferença entre limites de serviço e cotas de compartimento?",
+    "options": [
+      "Os limites de serviço são definidos pelo usuário para compartimentos, enquanto as cotas de compartimento são definidas pela Oracle para um tenancy ou região.",
+      "Os limites de serviço são definidos pela Oracle para um tenancy ou região, enquanto as cotas de compartimento são definidas pelo usuário para compartimentos específicos.",
+      "Ambos são definidos e podem ser modificados apenas pela Oracle.",
+      "Ambos se aplicam apenas a compartimentos específicos e podem ser modificados apenas pelo usuário."
+    ],
+    "correct_answer": "Os limites de serviço são definidos pela Oracle para um tenancy ou região, enquanto as cotas de compartimento são definidas pelo usuário para compartimentos específicos.",
+    "explanation": "Os limites de serviço são estabelecidos pela Oracle e se aplicam a um tenancy ou região, enquanto as cotas de compartimento são definidas pelos usuários para compartimentos específicos [33].",
+    "source_citation": [32-34]
+  },
+  {
+    "question": "Qual tipo de tráfego é cobrado nos custos de transferência de dados na Oracle Cloud Infrastructure?",
+    "options": [
+      "Ingresso é cobrado entre dois domínios de disponibilidade.",
+      "Egresso e ingresso são ambos cobrados de e para a internet.",
+      "Ingresso e egresso são cobrados entre instâncias em diferentes domínios de disponibilidade.",
+      "Egresso para a internet é cobrado."
+    ],
+    "correct_answer": "Egresso para a internet é cobrado.",
+    "explanation": "Na OCI, o tráfego de egresso (dados saindo da OCI para a internet) é cobrado após os primeiros 10 TB/mês, dependendo da região e do destino. O tráfego de ingresso (dados entrando na OCI a partir da internet) geralmente é gratuito [35].",
+    "source_citation": [33, 35]
+  },
+  {
+    "question": "Qual NÃO é um modelo de precificação suportado pela Oracle Cloud Infrastructure?",
+    "options": [
+      "Traga sua própria licença (BYOL).",
+      "Pagamento conforme o uso.",
+      "Assinaturas soberanas.",
+      "Créditos Universais da Oracle."
+    ],
+    "correct_answer": "Assinaturas soberanas.",
+    "explanation": "O modelo 'Bring Your Own License' (BYOL) não é um modelo de precificação suportado pela Oracle Cloud Infrastructure [36]. (Nota: Há uma contradição com [37] que afirma que é possível trazer a própria licença).",
+    "source_citation": [35, 36]
+  },
+  {
+    "question": "Qual NÃO é um fator que influencia o preço na Oracle Cloud Infrastructure?",
+    "options": [
+      "Escolha da região OCI.",
+      "Transferência de dados.",
+      "Serviços consumidos.",
+      "Tipo de recurso."
+    ],
+    "correct_answer": "Escolha da região OCI.",
+    "explanation": "A OCI mantém o mesmo preço em todas as regiões, portanto, a escolha da região não influencia diretamente o preço. Os principais fatores que influenciam o preço incluem custos de transferência de dados, serviços consumidos e tipo de recurso utilizado [36].",
+    "source_citation": [36]
+  },
+  {
+    "question": "Na Oracle Cloud Infrastructure, o que você pode configurar para receber notificações quando os limites de orçamento são atingidos?",
+    "options": [
+      "Alertas por e-mail.",
+      "Alertas por pager.",
+      "Notificações por push.",
+      "Notificações por SMS."
+    ],
+    "correct_answer": "Alertas por e-mail.",
+    "explanation": "Na OCI, você pode configurar alertas por e-mail para receber notificações quando os limites de orçamento são atingidos, ajudando os clientes a gerenciar seus custos de forma eficaz [38]. É possível receber uma notificação quando os gastos se aproximarem de um valor definido, como R$ 1.000, configurando alertas [39].",
+    "source_citation": [38, 39]
+  },{
+    "question": "No serviço OCI Compute, quais tipos de processadores estão disponíveis para instâncias flexíveis?",
+    "answers": [
+      {
+        "text": "Apenas Intel e Snapdragon",
+        "correct": false
+      },
+      {
+        "text": "AMD, Intel e Ampere",
+        "correct": true
+      },
+      {
+        "text": "Ampere e Snapdragon",
+        "correct": false
+      },
+      {
+        "text": "Apenas AMD",
+        "correct": false
+      }
+    ],
+    "comentario": "O serviço OCI Compute oferece instâncias com vários tipos de processadores, incluindo AMD, Intel e Ampere. O Snapdragon, comumente usado em dispositivos móveis, não está disponível para o OCI Compute."
+  },
+  {
+    "question": "Qual é a principal distinção entre autenticação (AuthN) e autorização (AuthZ) no contexto do Oracle Identity and Access Management (IAM)?",
+    "answers": [
+      {
+        "text": "AuthN define o que o usuário pode fazer, enquanto AuthZ confirma a identidade do usuário.",
+        "correct": false
+      },
+      {
+        "text": "AuthN verifica se o usuário está logado, e AuthZ verifica o tipo de dispositivo usado.",
+        "correct": false
+      },
+      {
+        "text": "AuthN confirma a identidade do usuário (quem é você), e AuthZ define o que o usuário pode fazer (o que você pode acessar).",
+        "correct": true
+      },
+      {
+        "text": "AuthN aplica políticas de segurança, e AuthZ gerencia chaves de criptografia.",
+        "correct": false
+      }
+    ],
+    "comentario": "A autenticação (AuthN) refere-se à confirmação da identidade da pessoa usuária no sistema, como o login. A autorização (AuthZ), por sua vez, define o que o usuário pode fazer no sistema, ou seja, suas permissões."
+  },
+  {
+    "question": "De acordo com a documentação da OCI, quais são os componentes que fazem parte do funcionamento do Oracle Cloud Guard?",
+    "answers": [
+      {
+        "text": "Políticas de Segurança e Balanceadores de Carga",
+        "correct": false
+      },
+      {
+        "text": "Targets (alvos), Detectors (detectores), Problems (problemas) e Responders (respondedores)",
+        "correct": true
+      },
+      {
+        "text": "Regiões, Domínios de Disponibilidade e Domínios de Falha",
+        "correct": false
+      },
+      {
+        "text": "Compartimentos, Usuários e Grupos",
+        "correct": false
+      }
+    ],
+    "comentario": "O Cloud Guard funciona definindo targets (alvos) para análise. Ele detecta problemas através de detectors (detectores), cria alertas (problemas) e utiliza responders (respondedores) para atuar na correção desses problemas."
+  },
+  {
+    "question": "Qual característica define o serviço Oracle Functions como 'serverless'?",
+    "answers": [
+      {
+        "text": "Requer o gerenciamento manual de servidores para escalabilidade.",
+        "correct": false
+      },
+      {
+        "text": "Possui servidores dedicados com pagamento por hora de uso, independentemente da execução de código.",
+        "correct": false
+      },
+      {
+        "text": "Não exige que o cliente gerencie servidores, e o pagamento é sob demanda, apenas quando o código é executado.",
+        "correct": true
+      },
+      {
+        "text": "É uma máquina virtual de alta performance otimizada para funções específicas.",
+        "correct": false
+      }
+    ],
+    "comentario": "O Oracle Functions é um serviço sem servidor (serverless) dentro da OCI, o que significa que não possui um servidor para o cliente gerenciar. O pagamento é sob demanda, ou seja, não há gastos se a função não for utilizada."
+  },
+  {
+    "question": "Para uma aplicação de banco de dados relacional que exige o mais alto desempenho de I/O, qual tipo de Block Volume da OCI é o mais adequado?",
+    "answers": [
+      {
+        "text": "Baixo custo",
+        "correct": false
+      },
+      {
+        "text": "Equilibrado",
+        "correct": false
+      },
+      {
+        "text": "Alto desempenho",
+        "correct": false
+      },
+      {
+        "text": "Ultra Alto desempenho",
+        "correct": true
+      }
+    ],
+    "comentario": "O tipo de Block Volume 'Ultra Alto desempenho' é ideal para bancos de dados relacionais e cargas de trabalho com os maiores requisitos de I/O, oferecendo até 225 IOPS/GB e um máximo de 300.000 IOPS por volume."
+  },
+  {
+    "question": "Qual é a principal característica que distingue a infraestrutura 'on-premises' de um ambiente de nuvem como a OCI em termos de flexibilidade e custo inicial?",
+    "answers": [
+      {
+        "text": "A infraestrutura on-premises oferece maior flexibilidade de recursos e custos iniciais mais baixos.",
+        "correct": false
+      },
+      {
+        "text": "A OCI exige troca de equipamentos para aumentar a capacidade, enquanto on-premises permite ajuste 'a quente'.",
+        "correct": false
+      },
+      {
+        "text": "Infraestruturas on-premises são caras e geralmente inflexíveis, com cobranças imprevisíveis, enquanto a OCI oferece previsibilidade e flexibilidade de recursos.",
+        "correct": true
+      },
+      {
+        "text": "Ambos os ambientes oferecem a mesma flexibilidade e previsibilidade de custos.",
+        "correct": false
+      }
+    ],
+    "comentario": "Ambientes on-premises enfrentam desafios como infraestruturas caras e inflexíveis, com cobranças imprevisíveis. Em contraste, a OCI oferece previsibilidade de valores, baixa latência e flexibilidade para aumentar ou diminuir recursos 'a quente'."
+  },
+  {
+    "question": "Em uma região OCI, quantos domínios de falha são tipicamente encontrados dentro de um único domínio de disponibilidade?",
+    "answers": [
+      {
+        "text": "Um domínio de falha.",
+        "correct": false
+      },
+      {
+        "text": "Dois domínios de falha.",
+        "correct": false
+      },
+      {
+        "text": "Três domínios de falha.",
+        "correct": true
+      },
+      {
+        "text": "O número varia e não é fixo.",
+        "correct": false
+      }
+    ],
+    "comentario": "Dentro de um único domínio de disponibilidade, sempre haverá três domínios de falha, cada um com hardware e infraestrutura independentes, para garantir tolerância a falhas."
+  },
+  {
+    "question": "Qual é o benefício principal do Oracle Multicloud para clientes que já utilizam infraestruturas AWS ou Azure?",
+    "answers": [
+      {
+        "text": "Permite a migração forçada de todos os serviços para a OCI sem custo adicional.",
+        "correct": false
+      },
+      {
+        "text": "Possibilita interconectar e utilizar os melhores recursos da OCI com outras nuvens, sem a necessidade de migração completa.",
+        "correct": true
+      },
+      {
+        "text": "Garante que a OCI se torne a nuvem primária para todos os serviços, substituindo as outras.",
+        "correct": false
+      },
+      {
+        "text": "Oferece um link de intercloud para migrar dados uma única vez e desativar as outras nuvens.",
+        "correct": false
+      }
+    ],
+    "comentario": "O Oracle Multicloud oferece formas de interconectar, permitindo utilizar os melhores recursos de outras nuvens (como AWS ou Azure) alinhados à OCI por meio de um link seguro, evitando a migração completa."
+  },
+  {
+    "question": "O que caracteriza uma 'OCI Dedicated Region' de acordo com a documentação oficial?",
+    "answers": [
+      {
+        "text": "Uma área de datacenter da Oracle compartilhada por múltiplos clientes, mas com software isolado.",
+        "correct": false
+      },
+      {
+        "text": "Uma área geograficamente distribuída para alta disponibilidade e recuperação de desastres.",
+        "correct": false
+      },
+      {
+        "text": "Uma área do datacenter da Oracle fisicamente isolada (redes e hardware) e reservada especificamente para um cliente, ideal para regulamentações complexas.",
+        "correct": true
+      },
+      {
+        "text": "Um conjunto de serviços OCI que podem ser executados no datacenter do cliente, mas gerenciados pela Oracle.",
+        "correct": false
+      }
+    ],
+    "comentario": "A região dedicada é uma área do datacenter da Oracle reservada especificamente para um cliente, sendo fisicamente isolada em termos de redes e hardware, ideal para regulamentações complexas."
+  },
+  {
+    "question": "Além de usuários e grupos, quais são os outros três componentes principais da solução Oracle IAM na OCI?",
+    "answers": [
+      {
+        "text": "Regiões, Domínios de Disponibilidade e Domínios de Falha.",
+        "correct": false
+      },
+      {
+        "text": "Compartimentos, Políticas e Domínios (Tenancy).",
+        "correct": true
+      },
+      {
+        "text": "Load Balancers, VCNs e Object Storage.",
+        "correct": false
+      },
+      {
+        "text": "Instâncias, Boot Volumes e Block Volumes.",
+        "correct": false
+      }
+    ],
+    "comentario": "Os componentes principais do Oracle IAM são compartments (compartimentos), usuários, grupos, políticas e o domínio, que se refere à Tenancy (conta principal). Chaves de acesso, chaves de API e tokens também são importantes."
+  },
+  {
+    "question": "Qual é a prática recomendada em relação ao usuário da conta inicial (Tenancy Admin) na OCI?",
+    "answers": [
+      {
+        "text": "É recomendado trabalhar diretamente com o usuário da conta inicial, pois ele possui acesso irrestrito.",
+        "correct": false
+      },
+      {
+        "text": "Deve-se criar um usuário OCI Admin separado, com funcionalidades restritas, e não usar a conta inicial para operações diárias.",
+        "correct": true
+      },
+      {
+        "text": "O usuário da conta inicial deve ser usado apenas para criar novos usuários, mas não para configurar recursos.",
+        "correct": false
+      },
+      {
+        "text": "A conta inicial pode ser compartilhada com outras pessoas, desde que elas tenham a senha.",
+        "correct": false
+      }
+    ],
+    "comentario": "Não é ideal trabalhar diretamente com o usuário que criou a conta (Tenancy Admin), pois ele possui todos os recursos liberados. A boa prática é criar um OCI Admin separado e, mesmo sendo administrador, restringir algumas funcionalidades para evitar problemas."
+  },
+  {
+    "question": "Qual é a principal funcionalidade de um NAT Gateway em uma Virtual Cloud Network (VCN) da OCI?",
+    "answers": [
+      {
+        "text": "Permitir conectividade direta com a internet de forma bidirecional para subnets públicas.",
+        "correct": false
+      },
+      {
+        "text": "Oferecer o serviço de NAT de forma unidirecional, possibilitando apenas o tráfego de saída (subnets acessam recursos externos, mas não são acessadas de fora).",
+        "correct": true
+      },
+      {
+        "text": "Conectar recursos dentro da VCN a outros serviços públicos da OCI de forma segura.",
+        "correct": false
+      },
+      {
+        "text": "Atuar como um roteador de tráfego privado da VCN para outros destinos na internet.",
+        "correct": false
+      }
+    ],
+    "comentario": "O NAT Gateway oferece o serviço de NAT de forma unidirecional, permitindo que as subnets acessem recursos externos, mas impedindo que sejam acessadas de fora."
+  },
+  {
+    "question": "No serviço OCI Load Balancer, qual tipo é otimizado para velocidade e disponibilidade, operando principalmente nas camadas 3 e 4 do modelo de rede?",
+    "answers": [
+      {
+        "text": "Load Balancer flexível.",
+        "correct": false
+      },
+      {
+        "text": "Load Balancer dinâmico.",
+        "correct": false
+      },
+      {
+        "text": "Load Balancer público.",
+        "correct": false
+      },
+      {
+        "text": "Network Load Balancer.",
+        "correct": true
+      }
+    ],
+    "comentario": "O Network Load Balancer opera principalmente nas camadas 3 e 4 do modelo de rede, sendo mais rápido e utilizado quando a velocidade e disponibilidade são prioridades."
+  },
+  {
+    "question": "Qual é a principal diferença de desempenho e tempo de inicialização entre uma máquina virtual (VM) e um container?",
+    "answers": [
+      {
+        "text": "Máquinas virtuais iniciam muito mais rapidamente, pois não precisam carregar um sistema operacional completo, ao contrário dos containers.",
+        "correct": false
+      },
+      {
+        "text": "Containers têm sua própria CPU, memória e disco separados, enquanto VMs compartilham esses recursos.",
+        "correct": false
+      },
+      {
+        "text": "Containers iniciam muito mais rapidamente porque precisam apenas de algumas bibliotecas para execução, enquanto VMs precisam carregar um sistema operacional completo.",
+        "correct": true
+      },
+      {
+        "text": "Ambos possuem o mesmo tempo de inicialização, pois rodam sobre o mesmo hardware subjacente.",
+        "correct": false
+      }
+    ],
+    "comentario": "Máquinas virtuais possuem seu próprio sistema operacional completo e recursos separados, enquanto containers compartilham o sistema operacional do host e precisam apenas de algumas bibliotecas, iniciando muito mais rapidamente."
+  },
+  {
+    "question": "No contexto do Oracle Kubernetes Engine (OKE), qual é a menor unidade computacional dentro da orquestração de containers?",
+    "answers": [
+      {
+        "text": "Nó (Node).",
+        "correct": false
+      },
+      {
+        "text": "Pool de nós (Node Pool).",
+        "correct": false
+      },
+      {
+        "text": "Pod.",
+        "correct": true
+      },
+      {
+        "text": "Cluster.",
+        "correct": false
+      }
+    ],
+    "comentario": "Os Pods são um relacionamento de um ou mais containers, e o nó é a menor unidade computacional dentro dessa orquestração na parte do container, dentro do ambiente de Kubernetes."
+  },
+  {
+    "question": "Qual é a principal característica que diferencia um 'Enhanced Cluster' de um 'Basic Cluster' no Oracle Kubernetes Engine (OKE) em relação a acordos de nível de serviço?",
+    "answers": [
+      {
+        "text": "O 'Enhanced Cluster' oferece mais funções básicas e um SLO (Service Level Objective), enquanto o 'Basic Cluster' tem todos os recursos e um SLA (Service Level Agreement).",
+        "correct": false
+      },
+      {
+        "text": "O 'Enhanced Cluster' é totalmente gerenciado pelo cliente, enquanto o 'Basic Cluster' é gerenciado pela OCI.",
+        "correct": false
+      },
+      {
+        "text": "O 'Enhanced Cluster' oferece todos os recursos e um SLA (Service Level Agreement), que é financeiramente respaldado, enquanto o 'Basic Cluster' possui funções básicas e um SLO (Service Level Objective), que é uma promessa sem garantia de pagamento.",
+        "correct": true
+      },
+      {
+        "text": "Ambos os tipos de cluster oferecem SLA, mas o 'Enhanced Cluster' permite o uso de nós virtuais, enquanto o 'Basic Cluster' não.",
+        "correct": false
+      }
+    ],
+    "comentario": "O 'Enhanced Cluster' oferece todos os recursos e um SLA (Service Level Agreement), com respaldo financeiro. O 'Basic Cluster' possui funções básicas e um SLO (Service Level Objective), que são promessas sem pagamento ou garantia."
+  },
+  {
+    "question": "Qual é o tipo de armazenamento da OCI que utiliza SSDs de alta velocidade diretamente conectados a um servidor dentro de um domínio de disponibilidade, ideal para aplicações que exigem alto desempenho?",
+    "answers": [
+      {
+        "text": "Block Volume.",
+        "correct": false
+      },
+      {
+        "text": "Object Storage.",
+        "correct": false
+      },
+      {
+        "text": "File Storage.",
+        "correct": false
+      },
+      {
+        "text": "Local NVMe.",
+        "correct": true
+      }
+    ],
+    "comentario": "O armazenamento Local NVMe possui uma estrutura dentro de um domínio de disponibilidade, com um servidor e armazenamento conectado diretamente a ele, utilizando SSDs de alta velocidade, indicado para aplicativos que exigem alto desempenho."
+  },
+  {
+    "question": "Qual é a principal característica que torna o OCI Block Volume persistente e durável?",
+    "answers": [
+      {
+        "text": "Ele armazena dados em cache de alta velocidade na memória RAM da instância.",
+        "correct": false
+      },
+      {
+        "text": "Ele é conectado via rede e, portanto, independente da vida útil da instância, mantendo múltiplas cópias dos dados.",
+        "correct": true
+      },
+      {
+        "text": "Seus dados são automaticamente compactados para economizar espaço e garantir resiliência.",
+        "correct": false
+      },
+      {
+        "text": "Ele é fisicamente integrado ao hardware da instância, garantindo a permanência dos dados.",
+        "correct": false
+      }
+    ],
+    "comentario": "O Block Volume é conectado via rede, tornando-o persistente e durável. Isso significa que ele dura além da instância, pois não está diretamente nela, e o serviço mantém múltiplas cópias dos dados para segurança."
+  },
+  {
+    "question": "Qual a funcionalidade do 'Auto-Tiering' no OCI Object Storage?",
+    "answers": [
+      {
+        "text": "Ele permite a criptografia automática de objetos ao serem armazenados.",
+        "correct": false
+      },
+      {
+        "text": "Ele ajusta automaticamente a visibilidade do bucket entre público e privado com base na demanda.",
+        "correct": false
+      },
+      {
+        "text": "Ele organiza automaticamente os dados entre os níveis Standard e Infrequent Access Tier, conforme o nível de acesso necessário.",
+        "correct": true
+      },
+      {
+        "text": "Ele gerencia automaticamente o ciclo de vida dos objetos, excluindo-os após um período pré-definido.",
+        "correct": false
+      }
+    ],
+    "comentario": "O Auto-Tiering organiza de acordo com o nível de acesso necessário, variando entre o Standard e o Infrequent Access Tier, conforme o uso dos objetos."
+  },
+  {
+    "question": "Quais são as três principais características 'auto-' do Oracle Autonomous Database que eliminam a necessidade de intervenção humana?",
+    "answers": [
+      {
+        "text": "Auto-migração, Auto-escalabilidade e Auto-relatórios.",
+        "correct": false
+      },
+      {
+        "text": "Auto-gerenciado, Auto-protegido e Auto-reparável.",
+        "correct": true
+      },
+      {
+        "text": "Auto-instalação, Auto-otimização e Auto-monitoramento.",
+        "correct": false
+      },
+      {
+        "text": "Auto-custo, Auto-integração e Auto-backup.",
+        "correct": false
+      }
+    ],
+    "comentario": "O Oracle Autonomous Database é caracterizado por ser autogerenciado (realiza tuning automático), autoprotegido (realiza atualizações, patches de segurança e backups) e autorreparável (localiza e repara falhas sem impacto)."
+  },
+  {
+    "question": "Para o tipo de carga de trabalho 'Data Warehouse' no Oracle Autonomous Database, qual é o seu principal propósito?",
+    "answers": [
+      {
+        "text": "Servir como um banco de dados relacional de propósito geral para qualquer tipo de aplicação.",
+        "correct": false
+      },
+      {
+        "text": "Otimizado para sistemas OLTP e aplicações empresariais com alto volume de transações.",
+        "correct": false
+      },
+      {
+        "text": "Projetado para autoprocessamento e operações de Big Data, ideal para análises complexas.",
+        "correct": true
+      },
+      {
+        "text": "Exclusivo para o armazenamento e consulta de documentos JSON.",
+        "correct": false
+      }
+    ],
+    "comentario": "O tipo de workload 'Data Warehouse' no Autonomous Database é ideal para autoprocessamento e operações de Big Data, focado em análises."
+  },
+  {
+    "question": "No modelo de responsabilidade compartilhada da OCI, quem é responsável por proteger os 'endpoints' e 'sistemas operacionais'?",
+    "answers": [
+      {
+        "text": "A Oracle.",
+        "correct": false
+      },
+      {
+        "text": "O cliente.",
+        "correct": true
+      },
+      {
+        "text": "Ambos, Oracle e cliente, compartilham essa responsabilidade igualmente.",
+        "correct": false
+      },
+      {
+        "text": "Fornecedores terceirizados.",
+        "correct": false
+      }
+    ],
+    "comentario": "No modelo de segurança compartilhada, nós, como clientes da OCI, somos responsáveis pelos dados armazenados, dispositivos e endpoints, bem como pelo gerenciamento de identidade e acesso e pelos sistemas operacionais."
+  },
+  {
+    "question": "Qual o principal risco de segurança associado à utilização da mesma chave em criptografia simétrica?",
+    "answers": [
+      {
+        "text": "A chave pode ser facilmente adivinhada devido à sua simplicidade.",
+        "correct": false
+      },
+      {
+        "text": "A chave precisa ser compartilhada entre as partes, o que implica que ela estará em trânsito em algum momento, aumentando o risco de interceptação.",
+        "correct": true
+      },
+      {
+        "text": "Ela é mais lenta que a criptografia assimétrica, causando gargalos de desempenho.",
+        "correct": false
+      },
+      {
+        "text": "É incompatível com a maioria dos algoritmos de criptografia modernos.",
+        "correct": false
+      }
+    ],
+    "comentario": "A principal desvantagem da criptografia simétrica é que a chave precisa ser compartilhada entre as partes, implicando que ela estará em trânsito em algum momento, o que aumenta o risco de interceptação."
+  },
+  {
+    "question": "Na OCI, qual é o principal benefício da precificação uniforme em todas as regiões globais?",
+    "answers": [
+      {
+        "text": "Reduz a necessidade de negociações de contrato específicas por região.",
+        "correct": false
+      },
+      {
+        "text": "Simplifica o faturamento, mas não afeta o custo total.",
+        "correct": false
+      },
+      {
+        "text": "O preço da Oracle é o mesmo em todas as regiões do mundo, o que é vantajoso para a variação de câmbio e permite hospedar com baixa latência dentro do país sem aumento de custo.",
+        "correct": true
+      },
+      {
+        "text": "Apenas os serviços de computação têm preço uniforme, outros serviços variam por região.",
+        "correct": false
+      }
+    ],
+    "comentario": "O preço da Oracle é o mesmo em todas as regiões do mundo, o que é vantajoso para a variação de câmbio e permite hospedar com baixa latência dentro do país, mantendo uma precificação uniforme."
+  },
+  {
+    "question": "Qual é a distinção crucial entre 'Free-form Tags' e 'Defined Tags' na OCI?",
+    "answers": [
+      {
+        "text": "Free-form Tags permitem a validação de valores e controle de uso, enquanto Defined Tags não.",
+        "correct": false
+      },
+      {
+        "text": "Free-form Tags são estruturadas com namespace, chave e valor, enquanto Defined Tags são apenas pares chave-valor simples.",
+        "correct": false
+      },
+      {
+        "text": "Free-form Tags são pares chave-valor simples, sem validação ou controle de uso. Defined Tags são mais avançadas, estruturadas com um namespace, permitem especificar valores válidos e aplicar políticas de acesso.",
+        "correct": true
+      },
+      {
+        "text": "Defined Tags podem ser excluídas a qualquer momento, enquanto Free-form Tags não podem.",
+        "correct": false
+      }
+    ],
+    "comentario": "Free-form Tags são pares chave-valor simples, sem validação ou controle de uso. Defined Tags são mais avançadas e estruturadas, incluindo um namespace, permitindo especificar valores válidos e aplicar políticas de acesso mais rigorosas."
+  }
+]

@@ -1,0 +1,80 @@
+/* Estilos para o layout padrão (Desktop) */
+.main-layout-container {
+  display: flex; 
+  flex-direction: row; 
+  align-items: center; 
+  justify-content: center; 
+  gap: 2rem; 
+  max-width: 1000px;
+  width: 90%; 
+}
+
+.certification-image {
+  width: 305px; 
+  height: auto; 
+  margin-bottom: 0; 
+  position: static; 
+  z-index: auto;
+}
+
+.quiz-card {
+  max-width: 680px; 
+  width: 100%; 
+}
+
+/* Estilo para a resposta correta */
+button.correct-answer {
+  background-color: #4CAF50 !important;
+  color: white;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Media Query para Celular (max-width: 600px) */
+/* ---------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  /* Altera o container principal para empilhar itens verticalmente */
+  .main-layout-container {
+    flex-direction: column; 
+    gap: 1rem; 
+  }
+
+  /* Ajusta a imagem para ficar acima do card no celular */
+  .certification-image {
+    width: 200px;
+    margin-bottom: -40px; 
+    position: relative; 
+    z-index: 10;
+  }
+
+  /* Ajusta o card do quiz no celular */
+  .quiz-card {
+    padding: 1.5rem; 
+    max-width: 100%; 
+    position: relative; 
+    z-index: 20; 
+  }
+
+  /* Altera a direção dos botões da tela inicial para ficarem em coluna */
+  #start-screen .flex {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  /* Também altera a direção dos botões "Próxima" e "Encerrar Quiz" */
+  #quiz-screen .flex {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  /* Reduz o padding dos botões de resposta em telas pequenas */
+  #answer-buttons button {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  /* Estilo para a resposta correta */
+button.correct-answer {
+  background-color: #4CAF50 !important;
+  color: white;
+}
+}

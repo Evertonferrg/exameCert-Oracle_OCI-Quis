@@ -1,0 +1,552 @@
+[
+  {
+    "question": "Qual capacidade pode ser usada para proteger contra falhas dentro de um domínio de disponibilidade da OCI?",
+    "answers": [
+      { "text": "Domínio de falha", "correct": true },
+      { "text": "Balanceador de carga", "correct": false },
+      { "text": "Regiões", "correct": false },
+      { "text": "Compartimentos", "correct": false }
+    ],
+    "comentario": "O domínio de falha fornece resiliência contra falhas de hardware e interrupções dentro de um domínio de disponibilidade, garantindo tolerância a falhas."
+  },
+  {
+    "question": "Qual afirmação sobre a OCI NÃO é verdadeira?",
+    "answers": [
+      { "text": "Um domínio de disponibilidade é um ou mais data centers localizados dentro de uma região.", "correct": false },
+      { "text": "Um único domínio de falha pode ser associado a múltiplos domínios de disponibilidade dentro de uma região.", "correct": true },
+      { "text": "Uma região da OCI é uma área geográfica localizada.", "correct": false },
+      { "text": "Domínios de disponibilidade não compartilham infraestrutura, como energia, refrigeração ou rede, dentro de uma região.", "correct": false }
+    ],
+    "comentario": "Um domínio de falha é sempre uma subdivisão de um único domínio de disponibilidade. Ele não pode ser associado a múltiplos domínios de disponibilidade."
+  },
+  {
+    "question": "Qual serviço da Oracle Cloud Infrastructure NÃO é destinado a uma solução multicloud?",
+    "answers": [
+      { "text": "Oracle Interconnect for Azure", "correct": false },
+      { "text": "Oracle Database Service for Azure", "correct": false },
+      { "text": "Oracle Roving Edge Infrastructure", "correct": true },
+      { "text": "Oracle MySQL Heatwave on AWS", "correct": false }
+    ],
+    "comentario": "O Oracle Roving Edge Infrastructure é projetado para implantações em campo e não é voltado para soluções multicloud."
+  },
+  {
+    "question": "Você assinou uma região da OCI que tem um domínio de disponibilidade. Você deseja implantar uma aplicação altamente disponível com dois servidores e um banco de dados de 2 nós. Como você posicionaria os componentes para manter a alta disponibilidade da aplicação?",
+    "answers": [
+      { "text": "Colocar um servidor e um nó do banco de dados em um domínio de falha, e o segundo servidor e nó do banco de dados em outro domínio de falha.", "correct": true },
+      { "text": "A alta disponibilidade não é possível, pois há apenas um domínio de disponibilidade na região.", "correct": false },
+      { "text": "Colocar os servidores em um domínio de falha e os nós do banco de dados em outro domínio de falha.", "correct": false },
+      { "text": "Colocar todos os componentes no mesmo domínio de falha.", "correct": false }
+    ],
+    "comentario": "Distribuir servidores e nós de banco de dados em diferentes domínios de falha garante resiliência contra falhas dentro do mesmo domínio de disponibilidade."
+  },
+  {
+    "question": "Qual afirmação sobre regiões e domínios de disponibilidade é verdadeira?",
+    "answers": [
+      { "text": "Uma região da OCI é composta por um ou mais domínios de disponibilidade isolados e interconectados.", "correct": true },
+      { "text": "Uma região da OCI contém apenas um domínio de disponibilidade.", "correct": false },
+      { "text": "Um domínio de disponibilidade pode abranger várias regiões.", "correct": false },
+      { "text": "Cada região compartilha energia e rede entre todos os domínios de disponibilidade.", "correct": false }
+    ],
+    "comentario": "Cada região da OCI possui um ou mais domínios de disponibilidade, que são locais físicos isolados e interconectados para garantir resiliência."
+  },
+  {
+    "question": "Qual componente de Gerenciamento de Identidade e Acesso ajuda a organizar vários usuários em uma equipe?",
+    "answers": [
+      { "text": "Políticas", "correct": false },
+      { "text": "Compartimentos", "correct": false },
+      { "text": "Grupos Dinâmicos", "correct": false },
+      { "text": "Grupos", "correct": true }
+    ],
+    "comentario": "Grupos no OCI Identity and Access Management (IAM) são usados para organizar vários usuários em uma equipe, facilitando a gestão de permissões e acessos."
+  },
+  {
+    "question": "Qual afirmação sobre o OCI Identity and Access Management é verdadeira?",
+    "answers": [
+      { "text": "Ele permite autorização apenas para usuários locais.", "correct": false },
+      { "text": "Ele permite autenticação apenas para dispositivos.", "correct": false },
+      { "text": "Ele permite controlar o acesso para um grupo de usuários.", "correct": true },
+      { "text": "Ele é usado para proteger informações em dispositivos.", "correct": false }
+    ],
+    "comentario": "O OCI Identity and Access Management (IAM) permite controlar o acesso para um grupo de usuários, facilitando a gestão de permissões e acessos aos recursos na nuvem."
+  },
+  {
+    "question": "Qual afirmação sobre os compartimentos do OCI NÃO é verdadeira?",
+    "answers": [
+      { "text": "É uma prática recomendada criar todos os seus recursos no compartimento raiz.", "correct": true },
+      { "text": "Um compartimento é uma coleção lógica de recursos relacionados.", "correct": false },
+      { "text": "Os compartimentos podem ser aninhados.", "correct": false },
+      { "text": "Os compartimentos ajudam a isolar e controlar o acesso aos recursos.", "correct": false }
+    ],
+    "comentario": "Não é uma prática recomendada criar todos os recursos no compartimento raiz. Compartimentos são usados para organizar e isolar recursos, proporcionando um nível mais refinado de controle de acesso."
+  },
+  {
+    "question": "Qual NÃO é um componente do OCI Identity and Access Management?",
+    "answers": [
+      { "text": "Grupo de Segurança de Rede", "correct": true },
+      { "text": "Políticas", "correct": false },
+      { "text": "Principais", "correct": false },
+      { "text": "Federação", "correct": false }
+    ],
+    "comentario": "O Grupo de Segurança de Rede é um componente do OCI Networking, não do IAM. O IAM no OCI consiste em Principais, Políticas, Federação e outros componentes."
+  },
+  {
+    "question": "Como um recurso no OCI é identificado?",
+    "answers": [
+      { "text": "Com ID da Tenancy", "correct": false },
+      { "text": "Com Nome do Compartimento", "correct": false },
+      { "text": "Com OCID", "correct": true },
+      { "text": "Com Nome de Usuário", "correct": false }
+    ],
+    "comentario": "Cada recurso no OCI é identificado por um Oracle Cloud Identifier (OCID) único, que é usado para identificar o recurso."
+  },
+  {
+  "question": "Qual a função do serviço 'Compute' no OCI?",
+  "answers": [
+    { "text": "Gerenciar identidades e acessos de usuários.", "correct": false },
+    { "text": "Provisionar e gerenciar instâncias de máquinas virtuais e servidores na nuvem.", "correct": true },
+    { "text": "Monitorar o consumo de banco de dados.", "correct": false },
+    { "text": "Controlar assinaturas e pagamentos de serviços.", "correct": false }
+  ]
+},
+{
+  "question": "O que é o serviço 'Object Storage' no OCI?",
+  "answers": [
+    { "text": "Um banco de dados relacional gerenciado.", "correct": false },
+    { "text": "Um serviço de armazenamento de objetos escalável e seguro.", "correct": true },
+    { "text": "Uma ferramenta de monitoramento de rede.", "correct": false },
+    { "text": "Um serviço de backup local.", "correct": false }
+  ]
+},
+{
+  "question": "Qual a função do serviço 'Identity and Access Management (IAM)' no OCI?",
+  "answers": [
+    { "text": "Gerenciar quem pode acessar os recursos e o que eles podem fazer.", "correct": true },
+    { "text": "Armazenar arquivos na nuvem de forma segura.", "correct": false },
+    { "text": "Provisionar máquinas virtuais para aplicações.", "correct": false },
+    { "text": "Controlar faturamento e pagamentos.", "correct": false }
+  ]
+},
+{
+  "question": "O que é o serviço 'Autonomous Database' no OCI?",
+  "answers": [
+    { "text": "Um banco de dados que se gerencia sozinho, otimizando performance e segurança.", "correct": true },
+    { "text": "Um serviço de armazenamento de arquivos grandes.", "correct": false },
+    { "text": "Uma ferramenta de monitoramento de recursos de rede.", "correct": false },
+    { "text": "Um sistema de gerenciamento de usuários e acessos.", "correct": false }
+  ]
+},
+{
+  "question": "Qual a função do serviço 'Networking' no OCI?",
+  "answers": [
+    { "text": "Provisionar e gerenciar redes virtuais, sub-redes e conexões seguras.", "correct": true },
+    { "text": "Gerenciar pagamentos e assinaturas de serviços.", "correct": false },
+    { "text": "Criar backups automáticos de bancos de dados.", "correct": false },
+    { "text": "Monitorar o consumo de CPU das instâncias.", "correct": false }
+  ]
+},
+{
+  "question": "O que é o serviço 'Load Balancer' no OCI?",
+  "answers": [
+    { "text": "Uma ferramenta para monitorar uso de disco.", "correct": false },
+    { "text": "Um serviço que distribui tráfego de rede entre múltiplas instâncias para aumentar disponibilidade.", "correct": true },
+    { "text": "Um sistema de backup automático de bancos de dados.", "correct": false },
+    { "text": "Um serviço de autenticação de usuários.", "correct": false }
+  ]
+},
+{
+  "question": "Qual a função do serviço 'Monitoring' no OCI?",
+  "answers": [
+    { "text": "Monitorar métricas, logs e eventos de recursos na nuvem.", "correct": true },
+    { "text": "Criar instâncias de máquinas virtuais automaticamente.", "correct": false },
+    { "text": "Gerenciar faturamento e assinaturas.", "correct": false },
+    { "text": "Armazenar arquivos grandes na nuvem.", "correct": false }
+  ]
+},
+{
+  "question": "O que faz o serviço 'Notifications' no OCI?",
+  "answers": [
+    { "text": "Enviar mensagens e alertas para usuários ou sistemas automaticamente.", "correct": true },
+    { "text": "Gerenciar redes e conexões de VPN.", "correct": false },
+    { "text": "Armazenar dados em bancos de dados relacionais.", "correct": false },
+    { "text": "Monitorar desempenho de CPUs e memória.", "correct": false }
+  ]
+},
+{
+  "question": "Qual a função do serviço 'Resource Manager' no OCI?",
+  "answers": [
+    { "text": "Gerenciar recursos de nuvem usando automação com Terraform.", "correct": true },
+    { "text": "Distribuir tráfego de rede entre servidores.", "correct": false },
+    { "text": "Controlar faturamento de serviços.", "correct": false },
+    { "text": "Armazenar objetos de forma escalável.", "correct": false }
+  ]
+},
+{
+  "question": "O que é o serviço 'Security' no OCI?",
+  "answers": [
+    { "text": "Um conjunto de ferramentas para proteger dados, redes e aplicativos na nuvem.", "correct": true },
+    { "text": "Um sistema para criar instâncias de banco de dados.", "correct": false },
+    { "text": "Um serviço de envio de mensagens.", "correct": false },
+    { "text": "Um balanceador de carga de tráfego de rede.", "correct": false }
+  ]
+},
+{
+  "question": "O que é o serviço 'Data Integration' no OCI?",
+  "answers": [
+    { "text": "Permite integrar dados de diferentes fontes para análises e relatórios.", "correct": true },
+    { "text": "Gerencia instâncias de máquinas virtuais.", "correct": false },
+    { "text": "Distribui tráfego de rede entre servidores.", "correct": false },
+    { "text": "Armazena arquivos de forma segura e escalável.", "correct": false }
+  ]
+},
+{
+  "question": "Qual a função do serviço 'Streaming' no OCI?",
+  "answers": [
+    { "text": "Permitir ingestão, processamento e transmissão de dados em tempo real.", "correct": true },
+    { "text": "Monitorar usuários e acessos a recursos.", "correct": false },
+    { "text": "Gerenciar assinaturas e pagamentos.", "correct": false },
+    { "text": "Provisionar instâncias de banco de dados.", "correct": false }
+  ]
+},
+{
+  "question": "O que faz o serviço 'Events' no OCI?",
+  "answers": [
+    { "text": "Detecta mudanças em recursos e aciona ações automáticas.", "correct": true },
+    { "text": "Distribui tráfego de rede entre múltiplos servidores.", "correct": false },
+    { "text": "Armazena objetos de forma escalável.", "correct": false },
+    { "text": "Gerencia identidades e acessos de usuários.", "correct": false }
+  ]
+},
+{
+  "question": "Qual a função do serviço 'Functions' no OCI?",
+  "answers": [
+    { "text": "Executar código em resposta a eventos sem precisar gerenciar servidores.", "correct": true },
+    { "text": "Criar e gerenciar redes virtuais.", "correct": false },
+    { "text": "Monitorar métricas e logs de recursos.", "correct": false },
+    { "text": "Gerenciar pagamentos e assinaturas.", "correct": false }
+  ]
+},
+{
+  "question": "O que é o serviço 'Vault' no OCI?",
+  "answers": [
+    { "text": "Armazenar e gerenciar chaves criptográficas e segredos de forma segura.", "correct": true },
+    { "text": "Gerenciar máquinas virtuais e instâncias.", "correct": false },
+    { "text": "Enviar notificações e alertas para usuários.", "correct": false },
+    { "text": "Distribuir tráfego de rede entre servidores.", "correct": false }
+  ]
+},
+{
+  "question": "Qual a função do serviço 'API Gateway' no OCI?",
+  "answers": [
+    { "text": "Gerenciar, proteger e expor APIs para aplicações.", "correct": true },
+    { "text": "Distribuir tráfego entre máquinas virtuais.", "correct": false },
+    { "text": "Monitorar métricas de rede.", "correct": false },
+    { "text": "Armazenar dados de forma escalável.", "correct": false }
+  ]
+},
+{
+  "question": "O que faz o serviço 'Analytics' no OCI?",
+  "answers": [
+    { "text": "Permite análise de grandes volumes de dados para insights de negócios.", "correct": true },
+    { "text": "Gerencia identidades e acessos de usuários.", "correct": false },
+    { "text": "Cria instâncias de banco de dados autônomas.", "correct": false },
+    { "text": "Distribui tráfego de rede entre servidores.", "correct": false }
+  ]
+},
+{
+  "question": "Qual a função do serviço 'Email Delivery' no OCI?",
+  "answers": [
+    { "text": "Enviar e-mails de forma segura e confiável para aplicações.", "correct": true },
+    { "text": "Gerenciar máquinas virtuais e instâncias.", "correct": false },
+    { "text": "Monitorar logs e métricas de recursos.", "correct": false },
+    { "text": "Controlar pagamentos e assinaturas de serviços.", "correct": false }
+  ]
+},
+{
+  "question": "O que é o serviço 'Events Service' no OCI?",
+  "answers": [
+    { "text": "Detecta alterações nos recursos e aciona respostas automáticas.", "correct": true },
+    { "text": "Armazena objetos de forma escalável.", "correct": false },
+    { "text": "Distribui tráfego entre instâncias de servidores.", "correct": false },
+    { "text": "Gerencia identidades e permissões de usuários.", "correct": false }
+  ]
+},
+{
+  "question": "Qual a função do serviço 'Logging' no OCI?",
+  "answers": [
+    { "text": "Coletar, armazenar e analisar logs de aplicações e recursos.", "correct": true },
+    { "text": "Provisionar instâncias de banco de dados.", "correct": false },
+    { "text": "Gerenciar tráfego de rede entre servidores.", "correct": false },
+    { "text": "Enviar notificações e alertas para usuários.", "correct": false }
+  ]
+},
+{
+  "question": "O que é o serviço 'Oracle Cloud Marketplace' no OCI?",
+  "answers": [
+    { "text": "Um repositório de aplicativos e serviços prontos para uso na nuvem.", "correct": true },
+    { "text": "Um serviço de monitoramento de instâncias.", "correct": false },
+    { "text": "Um banco de dados relacional gerenciado.", "correct": false },
+    { "text": "Um serviço de balanceamento de carga.", "correct": false }
+  ]
+},
+{
+  "question": "Qual a função do serviço 'Container Engine for Kubernetes (OKE)' no OCI?",
+  "answers": [
+    { "text": "Gerenciar clusters Kubernetes para execução de containers de forma escalável.", "correct": true },
+    { "text": "Criar backups automáticos de bancos de dados.", "correct": false },
+    { "text": "Enviar notificações de eventos.", "correct": false },
+    { "text": "Armazenar arquivos de forma segura e escalável.", "correct": false }
+  ]
+},
+{
+  "question": "O que faz o serviço 'Resource Manager' no OCI?",
+  "answers": [
+    { "text": "Automatiza o provisionamento de recursos de nuvem usando Terraform.", "correct": true },
+    { "text": "Distribui tráfego entre máquinas virtuais.", "correct": false },
+    { "text": "Gerencia identidades e acessos de usuários.", "correct": false },
+    { "text": "Armazena objetos de forma segura e escalável.", "correct": false }
+  ]
+},
+{
+  "question": "Qual a função do serviço 'Marketplace' no OCI?",
+  "answers": [
+    { "text": "Disponibilizar softwares e soluções de parceiros prontos para uso na nuvem.", "correct": true },
+    { "text": "Monitorar métricas de CPU e memória.", "correct": false },
+    { "text": "Gerenciar pagamentos e assinaturas.", "correct": false },
+    { "text": "Distribuir tráfego entre instâncias de servidores.", "correct": false }
+  ]
+},
+{
+  "question": "O que é o serviço 'Backup' no OCI?",
+  "answers": [
+    { "text": "Criar e gerenciar backups de dados de forma segura e automatizada.", "correct": true },
+    { "text": "Gerenciar identidades e permissões de usuários.", "correct": false },
+    { "text": "Executar funções sem gerenciar servidores.", "correct": false },
+    { "text": "Enviar notificações e alertas.", "correct": false }
+  ]
+},
+{
+  "question": "Qual a função do serviço 'Autonomous JSON Database' no OCI?",
+  "answers": [
+    { "text": "Banco de dados autônomo otimizado para armazenar dados em formato JSON.", "correct": true },
+    { "text": "Serviço para monitoramento de métricas de rede.", "correct": false },
+    { "text": "Enviar notificações de eventos para usuários.", "correct": false },
+    { "text": "Gerenciar balanceamento de carga de tráfego.", "correct": false }
+  ]
+},
+{
+  "question": "O que faz o serviço 'Cloud Shell' no OCI?",
+  "answers": [
+    { "text": "Fornece uma interface de terminal pronta para gerenciar recursos da nuvem.", "correct": true },
+    { "text": "Gerencia identidades e acessos de usuários.", "correct": false },
+    { "text": "Distribui tráfego entre servidores.", "correct": false },
+    { "text": "Cria backups automáticos de bancos de dados.", "correct": false }
+  ]
+},
+{
+  "question": "Qual a função do serviço 'Data Safe' no OCI?",
+  "answers": [
+    { "text": "Proteger dados sensíveis, monitorar e auditar bancos de dados.", "correct": true },
+    { "text": "Provisionar instâncias de máquinas virtuais.", "correct": false },
+    { "text": "Armazenar arquivos de forma segura.", "correct": false },
+    { "text": "Enviar alertas e notificações de eventos.", "correct": false }
+  ]
+},
+{
+  "question": "O que é o serviço 'Edge Services' no OCI?",
+  "answers": [
+    { "text": "Oferece serviços de rede próximos aos usuários para melhorar desempenho e segurança.", "correct": true },
+    { "text": "Gerencia identidades e permissões de usuários.", "correct": false },
+    { "text": "Executa funções sem servidores.", "correct": false },
+    { "text": "Cria backups automáticos de dados.", "correct": false }
+  ]
+},
+{
+  "question": "Qual a função do serviço 'Cost Management' no OCI?",
+  "answers": [
+    { "text": "Monitorar e gerenciar custos e consumo de recursos na nuvem.", "correct": true },
+    { "text": "Distribuir tráfego entre instâncias de servidores.", "correct": false },
+    { "text": "Gerenciar chaves criptográficas e segredos.", "correct": false },
+    { "text": "Provisionar bancos de dados autônomos.", "correct": false }
+  ]
+},
+{
+  "question": "O que é o serviço 'Oracle Cloud Infrastructure Registry (OCIR)'?",
+  "answers": [
+    { "text": "Um repositório para armazenar e gerenciar imagens de containers Docker.", "correct": true },
+    { "text": "Um banco de dados autônomo para JSON.", "correct": false },
+    { "text": "Serviço de monitoramento de métricas e logs.", "correct": false },
+    { "text": "Distribuidor de tráfego entre múltiplas instâncias.", "correct": false }
+  ]
+},
+{
+  "question": "Qual a função do serviço 'Marketplace Images' no OCI?",
+  "answers": [
+    { "text": "Disponibilizar imagens de máquinas virtuais e softwares prontos para uso.", "correct": true },
+    { "text": "Armazenar dados de forma segura e escalável.", "correct": false },
+    { "text": "Gerenciar identidades e acessos de usuários.", "correct": false },
+    { "text": "Enviar notificações e alertas para aplicações.", "correct": false }
+  ]
+},
+{
+  "question": "O que faz o serviço 'GoldenGate' no OCI?",
+  "answers": [
+    { "text": "Permite replicação e integração de dados em tempo real entre bancos de dados.", "correct": true },
+    { "text": "Gerencia balanceamento de tráfego de rede.", "correct": false },
+    { "text": "Armazena arquivos de forma segura e escalável.", "correct": false },
+    { "text": "Provisiona instâncias de máquinas virtuais.", "correct": false }
+  ]
+},
+{
+  "question": "Qual a função do serviço 'Resource Discovery' no OCI?",
+  "answers": [
+    { "text": "Identificar recursos disponíveis e dependências dentro da nuvem.", "correct": true },
+    { "text": "Criar backups automáticos de bancos de dados.", "correct": false },
+    { "text": "Monitorar métricas e logs de servidores.", "correct": false },
+    { "text": "Gerenciar identidades e acessos de usuários.", "correct": false }
+  ]
+},
+{
+  "question": "O que é o serviço 'Service Connector Hub' no OCI?",
+  "answers": [
+    { "text": "Permite criar pipelines que conectam serviços e transferem dados automaticamente.", "correct": true },
+    { "text": "Distribui tráfego entre múltiplas instâncias de servidores.", "correct": false },
+    { "text": "Gerencia chaves criptográficas e segredos.", "correct": false },
+    { "text": "Cria instâncias de bancos de dados autônomos.", "correct": false }
+  ]
+},
+{
+  "question": "Qual a função do serviço 'AI Services' no OCI?",
+  "answers": [
+    { "text": "Fornecer APIs e ferramentas de inteligência artificial para aplicações.", "correct": true },
+    { "text": "Gerenciar identidades e permissões de usuários.", "correct": false },
+    { "text": "Distribuir tráfego entre servidores.", "correct": false },
+    { "text": "Armazenar arquivos de forma escalável.", "correct": false }
+  ]
+},
+{
+  "question": "O que faz o serviço 'Digital Assistant' no OCI?",
+  "answers": [
+    { "text": "Permite criar chatbots e assistentes virtuais inteligentes.", "correct": true },
+    { "text": "Provisiona máquinas virtuais automaticamente.", "correct": false },
+    { "text": "Cria backups automáticos de dados.", "correct": false },
+    { "text": "Gerencia tráfego de rede e balanceamento de carga.", "correct": false }
+  ]
+},
+{
+  "question": "Qual a função do serviço 'Knowledge Management' no OCI?",
+  "answers": [
+    { "text": "Armazenar e gerenciar informações e conhecimentos para aplicativos de AI.", "correct": true },
+    { "text": "Monitorar métricas e logs de servidores.", "correct": false },
+    { "text": "Distribuir tráfego entre múltiplas instâncias de servidores.", "correct": false },
+    { "text": "Gerenciar assinaturas e pagamentos de serviços.", "correct": false }
+  ]
+},
+{
+  "question": "O que é o serviço 'AI Document Understanding' no OCI?",
+  "answers": [
+    { "text": "Permite extrair informações de documentos de forma automatizada usando IA.", "correct": true },
+    { "text": "Criar instâncias de banco de dados autônomo.", "correct": false },
+    { "text": "Gerenciar identidades e acessos de usuários.", "correct": false },
+    { "text": "Enviar notificações e alertas de eventos.", "correct": false }
+  ]
+},
+{
+  "question": "Qual a função do serviço 'AI Language' no OCI?",
+  "answers": [
+    { "text": "Processar e compreender linguagem natural para aplicativos inteligentes.", "correct": true },
+    { "text": "Distribuir tráfego entre servidores.", "correct": false },
+    { "text": "Provisionar instâncias de máquinas virtuais.", "correct": false },
+    { "text": "Gerenciar custos e consumo de recursos.", "correct": false }
+  ]
+},
+{
+  "question": "O que é o serviço 'AI Vision' no OCI?",
+  "answers": [
+    { "text": "Permite analisar imagens e vídeos usando inteligência artificial.", "correct": true },
+    { "text": "Gerencia instâncias de máquinas virtuais.", "correct": false },
+    { "text": "Armazena dados de forma segura e escalável.", "correct": false },
+    { "text": "Distribui tráfego de rede entre múltiplos servidores.", "correct": false }
+  ]
+},
+{
+  "question": "Qual a função do serviço 'AI Speech' no OCI?",
+  "answers": [
+    { "text": "Permitir reconhecimento de voz e conversão de texto em fala em aplicações.", "correct": true },
+    { "text": "Criar backups automáticos de bancos de dados.", "correct": false },
+    { "text": "Monitorar métricas e logs de servidores.", "correct": false },
+    { "text": "Gerenciar identidades e acessos de usuários.", "correct": false }
+  ]
+},
+{
+  "question": "O que faz o serviço 'AI Anomaly Detection' no OCI?",
+  "answers": [
+    { "text": "Detectar padrões anômalos em dados para prevenir problemas ou fraudes.", "correct": true },
+    { "text": "Provisionar máquinas virtuais automaticamente.", "correct": false },
+    { "text": "Gerenciar custos e consumo de recursos.", "correct": false },
+    { "text": "Enviar notificações e alertas para usuários.", "correct": false }
+  ]
+},
+{
+  "question": "Qual a função do serviço 'AI Recommendations' no OCI?",
+  "answers": [
+    { "text": "Fornecer recomendações personalizadas com base em dados de usuários e comportamento.", "correct": true },
+    { "text": "Distribuir tráfego entre múltiplas instâncias de servidores.", "correct": false },
+    { "text": "Gerenciar identidades e permissões de usuários.", "correct": false },
+    { "text": "Armazenar objetos de forma segura e escalável.", "correct": false }
+  ]
+},
+{
+  "question": "O que é o serviço 'AI Language Translation' no OCI?",
+  "answers": [
+    { "text": "Permitir tradução automática de textos entre diferentes idiomas usando IA.", "correct": true },
+    { "text": "Provisionar instâncias de banco de dados autônomo.", "correct": false },
+    { "text": "Monitorar métricas e logs de servidores.", "correct": false },
+    { "text": "Gerenciar tráfego de rede entre servidores.", "correct": false }
+  ]
+},
+{
+  "question": "Qual a função do serviço 'AI Digital Assistant' no OCI?",
+  "answers": [
+    { "text": "Criar chatbots e assistentes virtuais inteligentes para interações automatizadas.", "correct": true },
+    { "text": "Provisionar instâncias de máquinas virtuais.", "correct": false },
+    { "text": "Gerenciar backups de dados.", "correct": false },
+    { "text": "Distribuir tráfego de rede entre servidores.", "correct": false }
+  ]
+},
+{
+  "question": "O que é o serviço 'AI Document OCR' no OCI?",
+  "answers": [
+    { "text": "Permite extrair texto de documentos digitalizados usando inteligência artificial.", "correct": true },
+    { "text": "Gerenciar identidades e acessos de usuários.", "correct": false },
+    { "text": "Armazenar dados de forma escalável e segura.", "correct": false },
+    { "text": "Monitorar métricas e logs de recursos.", "correct": false }
+  ]
+},
+{
+  "question": "Qual a função do serviço 'AI Knowledge Assistant' no OCI?",
+  "answers": [
+    { "text": "Fornecer respostas e insights automáticos a partir de bases de conhecimento.", "correct": true },
+    { "text": "Criar instâncias de banco de dados autônomo.", "correct": false },
+    { "text": "Gerenciar tráfego de rede entre múltiplos servidores.", "correct": false },
+    { "text": "Enviar notificações e alertas para usuários.", "correct": false }
+  ]
+},
+{
+  "question": "O que faz o serviço 'AI Form Recognizer' no OCI?",
+  "answers": [
+    { "text": "Extrair dados estruturados de formulários e documentos automaticamente.", "correct": true },
+    { "text": "Provisionar máquinas virtuais automaticamente.", "correct": false },
+    { "text": "Distribuir tráfego entre múltiplas instâncias de servidores.", "correct": false },
+    { "text": "Gerenciar custos e consumo de recursos na nuvem.", "correct": false }
+  ]
+},
+{
+  "question": "Qual a função do serviço 'AI Vision Anomaly Detection' no OCI?",
+  "answers": [
+    { "text": "Detectar automaticamente anomalias em imagens ou vídeos usando IA.", "correct": true },
+    { "text": "Gerenciar identidades e acessos de usuários.", "correct": false },
+    { "text": "Criar backups automáticos de bancos de dados.", "correct": false },
+    { "text": "Distribuir tráfego entre múltiplas instâncias de servidores.", "correct": false }
+  ]
+},
+]
